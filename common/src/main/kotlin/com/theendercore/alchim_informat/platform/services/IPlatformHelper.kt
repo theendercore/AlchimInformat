@@ -1,6 +1,9 @@
 package com.theendercore.alchim_informat.platform.services
 
+import net.minecraft.client.KeyMapping
+import net.minecraft.client.Minecraft
 import java.nio.file.Path
+import java.util.function.Consumer
 
 interface IPlatformHelper {
     /**
@@ -26,4 +29,6 @@ interface IPlatformHelper {
     fun isDevelopmentEnvironment(): Boolean
 
     fun getGamePath(): Path
+
+    fun registerKeyBinding(keyBinding: KeyMapping, action: Consumer<Minecraft>)
 }

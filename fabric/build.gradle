@@ -41,6 +41,12 @@ loom {
             ideConfigGenerated(true)
             runDir('runs/client')
         }
+        world {
+            client()
+            setConfigName('Fabric World')
+            runDir('../runs/client')
+            programArgs('--quickPlaySingleplayer', 'test', '--username', "vDev")
+        }
         server {
             server()
             setConfigName('Fabric Server')

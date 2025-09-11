@@ -8,6 +8,7 @@ import me.fzzyhmstrs.fzzy_config.api.RegisterType
 object AlchimInformatClient {
     var clientConfig = registerAndLoadConfig(::AIClientConfig, RegisterType.CLIENT)
     fun init() {
+        AIKeys.init()
         LOG.info("Client")
     }
 }

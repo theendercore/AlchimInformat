@@ -60,6 +60,10 @@ object AIClientCommands {
 
         val spreadsheet = literal("spreadsheet").executes(::spreadsheet).build()
         alif.addChild(spreadsheet)
+
+
+        val test = literal("test").executes { 1 }.build()
+        alif.addChild(test)
     }
 
     private fun spreadsheet(it: CommandContext<SharedSuggestionProvider>): Int {

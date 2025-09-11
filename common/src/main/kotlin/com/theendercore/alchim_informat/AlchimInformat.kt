@@ -24,7 +24,10 @@ object AlchimInformat {
 
     fun id(namespace: String, path: String): ResourceLocation = ResourceLocation.fromNamespaceAndPath(namespace, path)
     fun id(id: String) = id(MODID, id)
+    fun tryParse(id: String) = ResourceLocation.tryParse(id)
 
     fun getIngredients() = BuiltInRegistries.ITEM.getTag(INGREDIENTS).getOrNull()
+
+    @JvmField
     val INGREDIENTS: TagKey<Item> = TagKey.create(Registries.ITEM, id(ALCHIMIAE, "ingredients"))
 }
