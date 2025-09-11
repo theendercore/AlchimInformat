@@ -17,19 +17,19 @@
   "entrypoints": {
     "main": [
       {
-        "value": "com.example.examplemod.ExampleMod",
+        "value": "com.theendercore.alchim_informat.AlchimInformatFab",
         "adapter": "kotlin"
       }
     ],
     "fabric-datagen": [
       {
-        "value": "com.example.examplemod.ExampleModDataGen",
+        "value": "com.theendercore.alchim_informat.AlchimInformatDataGen",
         "adapter": "kotlin"
       }
     ],
     "client": [
       {
-        "value": "com.example.examplemod.ExampleModClient",
+        "value": "com.theendercore.alchim_informat.client.AlchimInformatClientFab",
         "adapter": "kotlin"
       }
     ]
