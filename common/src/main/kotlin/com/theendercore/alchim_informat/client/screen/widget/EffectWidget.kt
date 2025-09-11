@@ -16,6 +16,7 @@ import net.minecraft.client.gui.components.AbstractWidget
 import net.minecraft.client.gui.narration.NarratedElementType
 import net.minecraft.client.gui.narration.NarrationElementOutput
 import net.minecraft.client.gui.navigation.FocusNavigationEvent
+import net.minecraft.client.gui.screens.Screen
 import net.minecraft.client.resources.sounds.SimpleSoundInstance
 import net.minecraft.client.sounds.SoundManager
 import net.minecraft.core.Holder
@@ -36,11 +37,11 @@ class EffectWidget(width: Int, height: Int, effect: Holder<MobEffect>) :
     var isCreated = false
     var isBlacklisted = false
 
-    fun id(): ResourceLocation = this.effect.unwrapKey().get().location()
+    fun id(): ResourceLocation = effect.unwrapKey().get().location()
 
     var name = true
     var sound: Holder.Reference<SoundEvent>? = SoundEvents.UI_BUTTON_CLICK
-    var clickAction: (EffectWidget, mouseX: Double, mouseY: Double) -> Unit = { _, _, _ -> }
+    var clickAction: (EffectWidget, mouseX: Double, mouseY: Double, button: Int) -> Unit = { _, _, _, _ -> }
     var background: Int? = null
 
     fun changeEffect(effect: Holder<MobEffect>) {
@@ -88,19 +89,17 @@ class EffectWidget(width: Int, height: Int, effect: Holder<MobEffect>) :
         gui.blit(x, y, 0, width, height, sprite)
 
 
+        if (isBlacklisted) {
+            gui.blit(x, y, 0, width, height, mc().getTextureAtlas(InventoryMenu.BLOCK_ATLAS).apply(barrier))
+        } else {
+            renderEffectInfo(gui)
+        }
+
 
         if (name) {
             gui.pose().pushPose()
             gui.drawCenteredString(font(), message, x + (width / 2), (y + height - (font().lineHeight)), 0xf0_ff_ff)
             gui.pose().popPose()
-        }
-        if (isBlacklisted) {
-            gui.pose().pushPose()
-            gui.pose().translate(0f, 0f, 1f)
-            gui.blit(x, y, 0, width, height, mc().getTextureAtlas(InventoryMenu.BLOCK_ATLAS).apply(barrier))
-            gui.pose().popPose()
-        } else {
-            renderEffectInfo(gui)
         }
     }
 
@@ -150,9 +149,35 @@ class EffectWidget(width: Int, height: Int, effect: Holder<MobEffect>) :
         if (sound != null) handler.play(SimpleSoundInstance.forUI(sound!!, 1.0f))
     }
 
-    override fun onClick(mouseX: Double, mouseY: Double) {
+    fun onClick(mouseX: Double, mouseY: Double, button: Int) {
+        if (isBlacklisted) return
         super.onClick(mouseX, mouseY)
-        clickAction(this, mouseY, mouseY)
+        clickAction(this, mouseY, mouseY, button)
+    }
+
+    override fun mouseClicked(mouseX: Double, mouseY: Double, button: Int): Boolean {
+        if (active && visible) {
+            if (isValidClickButton(button)) {
+                if (clicked(mouseX, mouseY)) {
+                    if (Screen.hasShiftDown()) {
+                        isBlacklisted = !isBlacklisted
+                        playDownSound(Minecraft.getInstance().soundManager)
+                        return true
+                    }
+                    if(isBlacklisted) return false
+
+                    playDownSound(Minecraft.getInstance().soundManager)
+                    onClick(mouseX, mouseY, button)
+                    return true
+                }
+            }
+            return false
+        }
+        return false
+    }
+
+    override fun isValidClickButton(button: Int): Boolean {
+        return button == 0 || button == 1
     }
 
     override fun updateWidgetNarration(output: NarrationElementOutput) {

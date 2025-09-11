@@ -1,7 +1,6 @@
 package com.theendercore.alchim_informat.client.screen.widget
 
 
-import com.theendercore.alchim_informat.client.screen.EffectScreen
 import com.theendercore.alchim_informat.client.utils.mc
 import net.minecraft.client.gui.GuiGraphics
 import net.minecraft.client.gui.components.AbstractWidget
@@ -13,14 +12,12 @@ import java.util.*
 
 
 class GirdListWidget(
-    width: Int, height: Int,
-    var parent: EffectScreen,
+    width: Int, height: Int, y: Int,
+    val parent: Screen,
     val itemInRow: Int,
     val padding: Int,
-    val initRowWidth: Int = 310, rowHeight: Int = 84,
-) : ContainerObjectSelectionList<GirdListWidget.GridRowEntry>(
-    mc(), width,height , parent.layout.headerHeight, rowHeight
-) {
+    val initRowWidth: Int = 310, rowHeight: Int = 64,
+) : ContainerObjectSelectionList<GirdListWidget.GridRowEntry>(mc(), width, height, y, rowHeight +  padding) {
     init {
         centerListVertically = true
     }
@@ -41,11 +38,7 @@ class GirdListWidget(
         addEntry(GridRowEntry(widgets, padding, parent))
     }
 
-    fun addEntry(first: AbstractWidget) {
-        addEntry(GridRowEntry(listOf(first), padding, parent))
-    }
-
-    fun getMouseOver(mouseX: Double, mouseY: Double): Optional<GuiEventListener> {
+    override fun getChildAt(mouseX: Double, mouseY: Double): Optional<GuiEventListener> {
         for (row in children()) {
             for (element in row.children()) {
                 if (element.isMouseOver(mouseX, mouseY)) {

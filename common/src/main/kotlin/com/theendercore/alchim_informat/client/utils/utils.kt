@@ -4,6 +4,7 @@ import com.ssblur.alchimiae.alchemy.ClientAlchemyHelper
 import com.theendercore.alchim_informat.utils.text
 import net.minecraft.client.Minecraft
 import net.minecraft.client.gui.Font
+import net.minecraft.client.gui.components.AbstractWidget
 import net.minecraft.core.registries.BuiltInRegistries.MOB_EFFECT
 import net.minecraft.network.chat.Component
 import net.minecraft.resources.ResourceLocation
@@ -22,3 +23,9 @@ fun font(): Font = mc().font
 fun player() = Minecraft.getInstance().player
 fun sendSystemMessage(message: Component) = player()?.sendSystemMessage(message)
 fun sendSystemMessage(message: String) = player()?.sendSystemMessage(text(message))
+
+
+fun <W : AbstractWidget> create(widget: W, fn: W.() -> Unit): W {
+    fn.invoke(widget)
+    return widget
+}
