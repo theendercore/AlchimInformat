@@ -1,7 +1,7 @@
 package com.example.examplemod
 
 import net.fabricmc.api.ClientModInitializer
-import net.fabricmc.api.ModInitializer
+import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback
 
 object ExampleModClient : ClientModInitializer {
     override fun onInitializeClient() {
@@ -10,7 +10,8 @@ object ExampleModClient : ClientModInitializer {
         // project.
 
         // Use Fabric to bootstrap the Common mod.
-        Constants.LOG.info("Hello Fabric world! Client")
+        CommonClass.LOG.info("Hello Fabric world! Client")
         CommonClass.init()
+        ClientCommandRegistrationCallback.EVENT.register(AICommands::registerClientCommands)
     }
 }

@@ -11,7 +11,7 @@ object ExampleMod: ModInitializer {
         // project.
 
         // Use Fabric to bootstrap the Common mod.
-        Constants.LOG.info("Hello Fabric world!")
+        CommonClass.LOG.info("Hello Fabric world!")
         CommonClass.init()
     }
 }

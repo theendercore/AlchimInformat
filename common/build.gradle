@@ -30,6 +30,11 @@ dependencies {
     compileOnly group: 'io.github.llamalad7', name: 'mixinextras-common', version: '0.3.5'
     annotationProcessor group: 'io.github.llamalad7', name: 'mixinextras-common', version: '0.3.5'
 
+
+    compileOnly("maven.modrinth:unfocused:${rootProject.unfocused_version}-fabric")
+    compileOnly("maven.modrinth:alchimiae-magicae:${rootProject.alchimiae_version}-fabric")
+    compileOnly("me.fzzyhmstrs:fzzy_config:${rootProject.fzzy_config}")
+
 }
 tasks.named('jar', Jar) {
     destinationDirectory.set(file("../builds/jar")) // 输出到 build/customLibs

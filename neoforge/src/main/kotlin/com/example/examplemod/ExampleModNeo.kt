@@ -6,6 +6,8 @@ import net.neoforged.fml.common.Mod
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent
 import net.neoforged.fml.event.lifecycle.FMLDedicatedServerSetupEvent
+import net.neoforged.neoforge.client.event.RegisterClientCommandsEvent
+import thedarkcolour.kotlinforforge.neoforge.forge.FORGE_BUS
 import thedarkcolour.kotlinforforge.neoforge.forge.MOD_BUS
 
 /**
@@ -13,7 +15,7 @@ import thedarkcolour.kotlinforforge.neoforge.forge.MOD_BUS
  * 如果注解了 EventBusSubscriber 则一定要是class 而不是 object
  * 要不然就会报大错 :)
  */
-@Mod(Constants.MOD_ID)
+@Mod(CommonClass.MOD_ID)
 object ExampleModNeo {
     init {
         // This method is invoked by the NeoForge mod loader when it is ready
@@ -22,21 +24,26 @@ object ExampleModNeo {
         MOD_BUS.addListener(::onSetup)
         MOD_BUS.addListener(::onServerSetup)
         MOD_BUS.addListener(::onCommonSetup)
+        // Forge bus
+        FORGE_BUS.addListener(::regCommands)
         // Use NeoForge to bootstrap the Common mod.
-        Constants.LOG.info("Hello NeoForge world!")
+        CommonClass.LOG.info("Hello NeoForge world!")
         CommonClass.init()
     }
 
+    private fun regCommands(event: RegisterClientCommandsEvent){
+        AICommands.registerClientCommands(event.dispatcher, event.buildContext)
+    }
+
     private fun onSetup(event: FMLClientSetupEvent) {
-        Constants.LOG.info("Initializing client...")
+        CommonClass.LOG.info("Initializing client...")
     }
 
     private fun onServerSetup(event: FMLDedicatedServerSetupEvent) {
-        Constants.LOG.info("Initializing server...")
-
+        CommonClass.LOG.info("Initializing server...")
     }
 
     private fun onCommonSetup(event: FMLCommonSetupEvent) {
-        Constants.LOG.info("Hello This is working...")
+        CommonClass.LOG.info("Hello This is working...")
     }
 }

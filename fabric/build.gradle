@@ -12,6 +12,10 @@ dependencies {
     modImplementation "net.fabricmc:fabric-loader:${fabric_loader_version}"
     modImplementation "net.fabricmc.fabric-api:fabric-api:${fabric_version}"
     modImplementation "net.fabricmc:fabric-language-kotlin:${project.fabric_kotlin_version}"
+
+    modImplementation("maven.modrinth:unfocused:${rootProject.unfocused_version}-fabric")
+    modImplementation("maven.modrinth:alchimiae-magicae:${rootProject.alchimiae_version}-fabric")
+    modImplementation("me.fzzyhmstrs:fzzy_config:${rootProject.fzzy_config}")
 }
 
 tasks.javadoc {

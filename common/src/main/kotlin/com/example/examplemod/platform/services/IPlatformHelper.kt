@@ -1,5 +1,9 @@
 package com.example.examplemod.platform.services
 
+import com.mojang.brigadier.CommandDispatcher
+import net.minecraft.commands.CommandBuildContext
+import net.minecraft.commands.SharedSuggestionProvider
+
 interface IPlatformHelper {
     /**
      * Gets the name of the current platform

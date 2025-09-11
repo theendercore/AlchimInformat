@@ -52,6 +52,10 @@ repositories {
 
 dependencies {
     jarJar(implementation "thedarkcolour:kotlinforforge-neoforge:5.9.0")
+
+    implementation("maven.modrinth:unfocused:${rootProject.unfocused_version}-neoforge")
+    implementation("maven.modrinth:alchimiae-magicae:${rootProject.alchimiae_version}-neoforge")
+    implementation("me.fzzyhmstrs:fzzy_config:${rootProject.fzzy_config}+neoforge")
 }
 
 sourceSets.main.resources { srcDir 'src/generated/resources' }
